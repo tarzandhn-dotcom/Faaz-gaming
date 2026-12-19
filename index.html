@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Faaz Anwar | Gaming</title>
+
+  <!-- Google SEO Meta Tags -->
+  <meta name="description" content="Official gaming website of Syed Faaz Anwar (@Tarzanwx). Explore Indian Bikes Driving 3D, Roblox (STXBLEED), Call of Duty, Minecraft mods, GTA 5 mods, and latest gaming news." />
+  <meta name="keywords" content="Syed Faaz Anwar, Tarzanwx, legend_8_1_, STXBLEED, Roblox, Indian Bikes Driving 3D, Call of Duty, Minecraft Mods, GTA 5 Mods, Gaming News" />
+  <meta name="author" content="Syed Faaz Anwar" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Syed Faaz Anwar | Gaming" />
+  <meta property="og:description" content="Gamer • Creator • Open-World Explorer. Check out top games, featured mods, and latest gaming news." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#070a10" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070a10;
+      --card: rgba(18, 24, 38, 0.72);
+      --border: rgba(0, 255, 204, 0.28);
+      --cyan: #00ffcc;
+      --blue: #00b8ff;
+      --purple: #7c3aed;
+      --text: #f3f7ff;
+      --muted: #9aa8bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Animated Cyber Grid Background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 255, 204, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 204, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Ambient Glow Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--cyan);
+      top: -80px;
+      left: -80px;
+    }
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: var(--purple);
+      bottom: -100px;
+      right: -80px;
+    }
+
+    /* Sticky Live News Ticker */
+    .news-ticker-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      background: rgba(10, 14, 24, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      height: 40px;
+    }
+
+    .ticker-badge {
+      flex-shrink: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      color: #061016;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      padding: 0 14px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff2e63;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 26s linear infinite;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      padding-left: 20px;
+    }
+
+    .news-ticker-bar:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-track span {
+      margin-right: 48px;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 68px 20px 54px;
+      background: linear-gradient(180deg, rgba(16, 22, 36, 0.85) 0%, rgba(7, 10, 16, 0.2) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--blue), #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(0, 255, 204, 0.28);
+    }
+
+    .tagline {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    section {
+      margin-bottom: 52px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.5rem;
+      color: var(--cyan);
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+      display: inline-block;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 60%;
+      height: 3px;
+      margin: 8px auto 0;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--purple), transparent);
+      border-radius: 2px;
+    }
+
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 14px 36px rgba(0, 255, 204, 0.16);
+    }
+
+    .about-text {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      color: #d6e0f0;
+      font-size: 1rem;
+    }
+
+    /* Grids */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .glass-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.08rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .glass-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(0, 255, 204, 0.1);
+      border: 1px solid rgba(0, 255, 204, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+    }
+
+    .highlight-id {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #061016;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* Buttons */
+    .connect-wrap {
+      text-align: center;
+    }
+
+    .connect-wrap p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      color: #061016;
+      background: linear-gradient(90deg, var(--cyan), var(--blue));
+      box-shadow: 0 0 18px rgba(0, 255, 204, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 26px rgba(0, 255, 204, 0.5);
+      filter: brightness(1.08);
+    }
+
+    .btn.instagram {
+      background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(221, 42, 123, 0.3);
+    }
+
+    .btn.roblox {
+      background: linear-gradient(90deg, #7c3aed, #00b8ff);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(0, 255, 204, 0.95);
+      color: #061016;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0, 255, 204, 0.35);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: rgba(10, 14, 24, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Top Live News Ticker -->
+  <div class="news-ticker-bar">
+    <div class="ticker-badge"><span class="dot"></span> LIVE NEWS</div>
+    <div class="ticker-track">
+      <span>🔥 December 2026: New open-world vehicle stunts & custom mod packs trending!</span>
+      <span>⚔️ Call of Duty: Latest seasonal tactical maps and loadouts live now.</span>
+      <span>🧱 Minecraft: Sodium + Iris Shaders update boosts FPS and lighting quality.</span>
+      <span>🚗 GTA 5 Mods: Realistic driving, fuel systems & city interior mods updated.</span>
+      <span>🔥 December 2026: New open-world vehicle stunts & custom mod packs trending!</span>
+      <span>⚔️ Call of Duty: Latest seasonal tactical maps and loadouts live now.</span>
+      <span>🧱 Minecraft: Sodium + Iris Shaders update boosts FPS and lighting quality.</span>
+      <span>🚗 GTA 5 Mods: Realistic driving, fuel systems & city interior mods updated.</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <h1>Syed Faaz Anwar</h1>
+    <p class="tagline">Gamer • Creator • Open-World Explorer</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Latest Gaming News -->
+    <section id="news">
+      <h2 class="section-title">Latest Gaming News</h2>
+      <div class="grid-3">
+        <div class="glass-card">
+          <h3>Open-World Stunts</h3>
+          <p>New custom bike and car setups are taking over open-world driving communities this December 2026.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Call of Duty Update</h3>
+          <p>Fast-paced tactical playlists, fresh weapon blueprints, and upgraded arena maps are now playable.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Modding Scene</h3>
+          <p>Performance shaders in Minecraft and realism scripts in GTA 5 continue to lead player favorites.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="glass-card">
+        <p class="about-text">
+          Welcome to my official gaming space! I love exploring open-world games, trying out custom mods, pulling off crazy stunts, and sharing awesome gaming moments across YouTube, Instagram, and Roblox.
+        </p>
+      </div>
+    </section>
+
+    <!-- My Top Games -->
+    <section id="games">
+      <h2 class="section-title">My Top Games</h2>
+      <div class="grid-3">
+        <div class="glass-card">
+          <h3>Indian Bikes Driving 3D</h3>
+          <p>Testing custom NPCs, crazy stunts, and secret cheat codes across the city.</p>
+        </div>
+        <div class="glass-card">
+          <h3>Roblox Driving Games</h3>
+          <p>Cruising with custom music, exploring city maps, and playing with friends.</p>
+          <span class="highlight-id">ID: STXBLEED</span>
+        </div>
+        <div class="glass-card">
+          <h3>Call of Duty</h3>
+          <p>Action-packed tactical matches, sharp aim, and high-energy multiplayer battles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Mods -->
+    <section id="mods">
+      <h2 class="section-title">Featured Mods</h2>
+      <div class="grid-2">
+        <div class="glass-card">
+          <h3>Minecraft Mods</h3>
+          <p>Smooth FPS, stunning shaders, new biomes, and massive world-building tools.</p>
+          <div class="tag-row">
+            <span class="tag">Sodium</span>
+            <span class="tag">Iris Shaders</span>
+            <span class="tag">Terralith</span>
+            <span class="tag">Cobblemon</span>
+            <span class="tag">WorldEdit</span>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3>GTA 5 Mods</h3>
+          <p>Enhanced city visuals, unlocked interiors, realistic cars, and smarter police chases.</p>
+          <div class="tag-row">
+            <span class="tag">Open All Interiors</span>
+            <span class="tag">Visual V</span>
+            <span class="tag">Realistic Fuel</span>
+            <span class="tag">Smarter Police</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect With Me -->
+    <section id="connect" class="connect-wrap">
+      <h2 class="section-title">Connect With Me</h2>
+      <p>Follow my gaming journey and check out my latest videos and updates!</p>
+      <div class="btn-group">
+        <a href="https://www.youtube.com/@Tarzanwx" target="_blank" rel="noopener noreferrer" class="btn">YouTube @Tarzanwx</a>
+        <a href="https://www.instagram.com/legend_8_1_/" target="_blank" rel="noopener noreferrer" class="btn instagram">Instagram @legend_8_1_</a>
+        <button type="button" class="btn roblox" onclick="copyRobloxId()">Roblox: STXBLEED</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© 2026 Syed Faaz Anwar. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast">Roblox ID Copied: STXBLEED</div>
+
+  <script>
+    function copyRobloxId() {
+      const id = "STXBLEED";
+      const showToast = () => {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2200);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(showToast).catch(() => fallbackCopy(id, showToast));
+      } else {
+        fallbackCopy(id, showToast);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const input = document.createElement("textarea");
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      callback();
+    }
+  </script>
+
+</body>
+</html>
