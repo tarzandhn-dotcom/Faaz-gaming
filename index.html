@@ -536,43 +536,7 @@
       callback();
     }
   </script>
-  <div id="bagad-game" style="background:#111;color:white;padding:20px;text-align:center;border:2px solid #00ff99;border-radius:12px;">
-  <h2>🐱 BAGAD BILLA LIFE SIMULATOR</h2>
-  <canvas id="gameCanvas" width="600" height="350" style="max-width:100%;background:#333;border:2px solid #00ff99;"></canvas>
-  <p>Move: Arrow Keys</p>
-</div>
-
-<script>
-const canvas = document.getElementById("gameCanvas");
-const ctx = canvas.getContext("2d");
-let x = 280, y = 160;
-let keys = {};
-
-document.addEventListener("keydown", e => keys[e.key] = true);
-document.addEventListener("keyup", e => keys[e.key] = false);
-
-function gameLoop() {
-  if (keys["ArrowLeft"]) x -= 3;
-  if (keys["ArrowRight"]) x += 3;
-  if (keys["ArrowUp"]) y -= 3;
-  if (keys["ArrowDown"]) y += 3;
-
-  x = Math.max(15, Math.min(585, x));
-  y = Math.max(15, Math.min(335, y));
-
-  ctx.fillStyle = "#333";
-  ctx.fillRect(0, 0, 600, 350);
-  ctx.fillStyle = "#00ff99";
-  ctx.fillRect(0, 0, 600, 350);
-  ctx.fillStyle = "#444";
-  ctx.fillRect(0, 0, 600, 350);
-  ctx.fillStyle = "white";
-  ctx.font = "28px Arial";
-  ctx.fillText("🐱", x - 15, y + 10);
-
-  requestAnimationFrame(gameLoop);
-}
-gameLoop();
+  
 </script>
 </body>
 </body>
